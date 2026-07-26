@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodVerse - Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🍔 FoodVerse</h1>
+    <p>Welcome to FoodVerse</p>
+</header>
+
+<nav>
+    <a href="home.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="cart.html">Cart</a>
+    <a href="profile.html">Profile</a>
+    <a href="#" onclick="logout()">Logout</a>
+</nav>
+
+<div class="container">
+
+    <h2 id="welcome"></h2>
+
+    <br>
+
+    <h3>✨ Special Offers</h3>
+
+    <ul>
+        <li>🍕 Buy 1 Pizza, Get 1 Free</li>
+        <li>🍔 20% OFF on Burgers</li>
+        <li>🍛 Free Soft Drink on Orders Above ₹500</li>
+    </ul>
+
+    <br>
+
+    <h3>🍽️ Food Categories</h3>
+
+    <div class="products">
+
+        <div class="card">
+            <img src="images/pizza.jpg" alt="Pizza">
+            <h3>Pizza</h3>
+        </div>
+
+        <div class="card">
+            <img src="images/burger.jpg" alt="Burger">
+            <h3>Burger</h3>
+        </div>
+
+        <div class="card">
+            <img src="images/biryani.jpg" alt="Biryani">
+            <h3>Biryani</h3>
+        </div>
+
+    </div>
+
+    <br>
+
+    <div style="text-align:center;">
+        <a href="products.html">
+            <button>Start Shopping</button>
+        </a>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 FoodVerse. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+let user = JSON.parse(localStorage.getItem("foodverseUser"));
+
+if(user){
+
+    document.getElementById("welcome").innerHTML =
+    "Welcome, " + user.name + " 👋";
+
+}
+else{
+
+    window.location.href = "index.html";
+
+}
+
+function logout(){
+
+    alert("Logged Out Successfully!");
+
+    window.location.href = "index.html";
+
+}
+
+</script>
+
+</body>
+</html>

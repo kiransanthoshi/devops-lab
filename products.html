@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodVerse - Products</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<h1>🍔 FoodVerse</h1>
+<p>Delicious Food For Everyone</p>
+</header>
+
+<nav>
+<a href="home.html">Home</a>
+<a href="products.html">Products</a>
+<a href="cart.html">Cart</a>
+<a href="profile.html">Profile</a>
+<a href="index.html">Logout</a>
+</nav>
+
+<div class="container">
+
+<h2 align="center">Our Products</h2>
+
+<div class="products">
+
+<div class="card">
+<img src="images/pizza.jpg" alt="Pizza">
+<h3>Pizza</h3>
+<p>₹299</p>
+<button onclick="addToCart('Pizza',299)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="images/burger.jpg" alt="Burger">
+<h3>Burger</h3>
+<p>₹149</p>
+<button onclick="addToCart('Burger',149)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="images/biryani.jpg" alt="Biryani">
+<h3>Biryani</h3>
+<p>₹249</p>
+<button onclick="addToCart('Biryani',249)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="images/sandwich.jpg" alt="Sandwich">
+<h3>Sandwich</h3>
+<p>₹120</p>
+<button onclick="addToCart('Sandwich',120)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="images/fries.jpg" alt="Fries">
+<h3>French Fries</h3>
+<p>₹99</p>
+<button onclick="addToCart('French Fries',99)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="images/coke.jpg" alt="Coke">
+<h3>Coca Cola</h3>
+<p>₹60</p>
+<button onclick="addToCart('Coca Cola',60)">Add to Cart</button>
+</div>
+
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 FoodVerse. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+function addToCart(name,price){
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+cart.push({
+name:name,
+price:price
+});
+
+localStorage.setItem("cart",JSON.stringify(cart));
+
+alert(name + " added to cart successfully!");
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodVerse - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🍔 FoodVerse</h1>
+    <p>Welcome Back!</p>
+</header>
+
+<div class="form-box">
+
+    <h2>User Login</h2>
+
+    <form id="loginForm">
+
+        <input type="email"
+               id="loginEmail"
+               placeholder="Enter Email"
+               required>
+
+        <input type="password"
+               id="loginPassword"
+               placeholder="Enter Password"
+               required>
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    <br>
+
+    <p style="text-align:center;">
+        New User?
+        <a href="register.html">Register Here</a>
+    </p>
+
+</div>
+
+<script>
+
+document.getElementById("loginForm").addEventListener("submit",function(e){
+
+    e.preventDefault();
+
+    let email=document.getElementById("loginEmail").value;
+    let password=document.getElementById("loginPassword").value;
+
+    let user=JSON.parse(localStorage.getItem("foodverseUser"));
+
+    if(user==null){
+
+        alert("No user found! Please Register First.");
+
+        window.location.href="register.html";
+
+        return;
+
+    }
+
+    if(email===user.email && password===user.password){
+
+        alert("Login Successful!");
+
+        window.location.href="home.html";
+
+    }
+
+    else{
+
+        alert("Invalid Email or Password!");
+
+    }
+
+});
+
+</script>
+
+<footer>
+<p>© 2026 FoodVerse. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

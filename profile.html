@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodVerse - Profile</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<h1>🍔 FoodVerse</h1>
+<p>User Profile</p>
+</header>
+
+<nav>
+<a href="home.html">Home</a>
+<a href="products.html">Products</a>
+<a href="cart.html">Cart</a>
+<a href="profile.html">Profile</a>
+<a href="#" onclick="logout()">Logout</a>
+</nav>
+
+<div class="profile">
+
+<h2>👤 My Profile</h2>
+
+<p><strong>Name:</strong> <span id="name"></span></p>
+
+<p><strong>Email:</strong> <span id="email"></span></p>
+
+<p><strong>Phone:</strong> <span id="phone"></span></p>
+
+<p><strong>Address:</strong> <span id="address"></span></p>
+
+<br>
+
+<button onclick="editProfile()">Edit Profile</button>
+
+</div>
+
+<footer>
+<p>© 2026 FoodVerse. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+let user = JSON.parse(localStorage.getItem("foodverseUser"));
+
+if(user){
+
+document.getElementById("name").innerHTML=user.name;
+document.getElementById("email").innerHTML=user.email;
+document.getElementById("phone").innerHTML=user.phone;
+document.getElementById("address").innerHTML=user.address;
+
+}
+else{
+
+alert("Please Login First");
+
+window.location.href="index.html";
+
+}
+
+function editProfile(){
+
+let newName=prompt("Enter New Name",user.name);
+
+let newPhone=prompt("Enter New Phone Number",user.phone);
+
+let newAddress=prompt("Enter New Address",user.address);
+
+if(newName!="") user.name=newName;
+
+if(newPhone!="") user.phone=newPhone;
+
+if(newAddress!="") user.address=newAddress;
+
+localStorage.setItem("foodverseUser",JSON.stringify(user));
+
+location.reload();
+
+}
+
+function logout(){
+
+alert("Logged Out Successfully!");
+
+window.location.href="index.html";
+
+}
+
+</script>
+
+</body>
+</html>

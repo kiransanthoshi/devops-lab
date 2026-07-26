@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodVerse - Register</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🍔 FoodVerse</h1>
+    <p>Create Your Account</p>
+</header>
+
+<div class="form-box">
+    <h2>User Registration</h2>
+
+    <form id="registerForm">
+
+        <input type="text" id="name" placeholder="Full Name" required>
+
+        <input type="email" id="email" placeholder="Email Address" required>
+
+        <input type="tel" id="phone" placeholder="Phone Number" required>
+
+        <textarea id="address" placeholder="Address" rows="3" required></textarea>
+
+        <input type="password" id="password" placeholder="Password" required>
+
+        <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <br>
+
+    <p style="text-align:center;">
+        Already have an account?
+        <a href="index.html">Login</a>
+    </p>
+
+</div>
+
+<script>
+document.getElementById("registerForm").addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let phone = document.getElementById("phone").value;
+    let address = document.getElementById("address").value;
+    let password = document.getElementById("password").value;
+    let confirmPassword = document.getElementById("confirmPassword").value;
+
+    if(password !== confirmPassword){
+        alert("Passwords do not match!");
+        return;
+    }
+
+    let user = {
+        name:name,
+        email:email,
+        phone:phone,
+        address:address,
+        password:password
+    };
+
+    localStorage.setItem("foodverseUser", JSON.stringify(user));
+
+    alert("Registration Successful!");
+
+    window.location.href = "index.html";
+
+});
+</script>
+
+<footer>
+    <p>© 2026 FoodVerse. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
