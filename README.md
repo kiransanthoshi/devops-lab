@@ -1,3 +1,4 @@
+
 # 🍔 FoodVerse
 
 ## Project Overview
@@ -23,8 +24,6 @@ FoodVerse is a simple online food ordering web application developed using HTML,
 - Local Storage
 
 ## Project Structure
-
-```
 FoodVerse/
 │── index.html
 │── register.html
@@ -42,7 +41,7 @@ FoodVerse/
     ├── sandwich.jpg
     ├── fries.jpg
     └── coke.jpg
-```
+
 
 ## How to Run
 1. Download or clone the project.
@@ -65,3 +64,6 @@ FoodVerse/
 
 ## License
 This project is created for educational purposes as part of a DevOps Lab.
+=======
+# DevOps Lab 
+>>>>>>> d46f008693e8f29b5e9b1c3aae23e1fcd65dce61
